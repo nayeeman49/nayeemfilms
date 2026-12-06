@@ -1,50 +1,79 @@
 import { Camera, Film, Award } from 'lucide-react';
+import { Reveal } from './Reveal';
+
+const features = [
+  {
+    icon: Film,
+    title: 'Videography',
+    description: 'Compelling visual stories that resonate, from weddings and events to commercial and documentary work.',
+  },
+  {
+    icon: Camera,
+    title: 'Photography',
+    description: 'Authentic moments captured with artistic vision and technical precision.',
+  },
+  {
+    icon: Award,
+    title: 'Professional',
+    description: 'High-quality results delivered with attention to detail, creativity and care.',
+  },
+];
+
+const marquee = ['Weddings', 'Commercial', 'Documentary', 'Travel', 'Events', 'Photography', 'Vlogs'];
 
 export function About() {
-  const features = [
-    {
-      icon: Camera,
-      title: 'Photography',
-      description: 'Capturing authentic moments with artistic vision and technical excellence.',
-    },
-    {
-      icon: Film,
-      title: 'Videography',
-      description: 'Creating compelling visual stories that resonate and inspire.',
-    },
-    {
-      icon: Award,
-      title: 'Professional',
-      description: 'Delivering high-quality results with attention to detail and creativity.',
-    },
-  ];
-
   return (
-    <section id="about" className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl mb-4">About NayeemFilms</h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Passionate about creating cineamtic visual narratives that capture the essence of every moment. 
-            With years of experience in both videography and photography, I bring success to dynamic projects.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {features.map((feature, index) => (
-            <div
-              key={index}
-              className="text-center p-8 rounded-lg hover:bg-gray-50 transition-colors"
-            >
-              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-black text-white mb-4">
-                <feature.icon size={32} />
-              </div>
-              <h3 className="text-2xl mb-3">{feature.title}</h3>
-              <p className="text-gray-600">{feature.description}</p>
-            </div>
+    <>
+      <div className="border-y border-white/10 overflow-hidden py-5 bg-[var(--nf-surface)]">
+        <div className="nf-marquee flex w-max gap-12 whitespace-nowrap">
+          {[...marquee, ...marquee, ...marquee, ...marquee].map((item, i) => (
+            <span key={i} className="font-display text-3xl text-white/40 flex items-center gap-12">
+              {item}
+              <span className="text-[var(--nf-accent)] text-lg">✦</span>
+            </span>
           ))}
         </div>
       </div>
-    </section>
+
+      <section id="about" className="py-28 md:py-40 bg-[var(--nf-bg)]">
+        <div className="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-16">
+          <div className="lg:col-span-7">
+            <Reveal>
+              <p className="nf-eyebrow mb-6">About</p>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <h2 className="font-display text-5xl md:text-7xl leading-[1.02] text-white">
+                Cinematic visual narratives that capture the{' '}
+                <span className="italic text-[var(--nf-accent)]">essence</span> of every moment.
+              </h2>
+            </Reveal>
+            <Reveal delay={0.2}>
+              <p className="mt-10 text-lg text-white/60 max-w-xl leading-relaxed">
+                With years of experience in both videography and photography, I bring a cinematic
+                eye and a calm, collaborative approach to every project — big or small.
+              </p>
+            </Reveal>
+          </div>
+
+          <div className="lg:col-span-5 lg:pt-16">
+            {features.map((feature, i) => (
+              <Reveal key={feature.title} delay={i * 0.12}>
+                <div className="group flex gap-6 py-8 border-t border-white/10 last:border-b transition-colors hover:border-[var(--nf-accent)]/60">
+                  <feature.icon
+                    size={28}
+                    className="shrink-0 text-white/40 transition-colors group-hover:text-[var(--nf-accent)]"
+                    strokeWidth={1.4}
+                  />
+                  <div>
+                    <h3 className="font-display text-3xl text-white mb-2">{feature.title}</h3>
+                    <p className="text-white/55 leading-relaxed">{feature.description}</p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

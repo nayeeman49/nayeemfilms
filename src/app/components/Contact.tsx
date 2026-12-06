@@ -1,62 +1,57 @@
-import { Mail, Phone, Instagram, Youtube } from 'lucide-react';
-import { Button } from '@/app/components/ui/button';
+import { ArrowUpRight, Instagram, Youtube, Phone } from 'lucide-react';
+import { Reveal } from './Reveal';
 
 export function Contact() {
   return (
-    <section id="contact" className="py-20 bg-black text-white">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h2 className="text-4xl md:text-5xl mb-6">Let's Create Together</h2>
-        <p className="text-xl text-gray-300 mb-12 max-w-2xl mx-auto">
-          Have a project in mind? Let's discuss how we can bring your vision to life 
-          through compelling videography and photography.
-        </p>
+    <section id="contact" className="relative overflow-hidden py-28 md:py-40 bg-[var(--nf-bg)]">
+      <div className="pointer-events-none absolute left-1/2 top-0 h-[500px] w-[900px] -translate-x-1/2 rounded-full bg-[var(--nf-accent)]/10 blur-[140px]" />
+      <div className="relative max-w-7xl mx-auto px-6 lg:px-10">
+        <Reveal><p className="nf-eyebrow mb-6">Contact</p></Reveal>
+        <Reveal delay={0.1}>
+          <h2 className="font-display text-6xl md:text-8xl lg:text-9xl leading-[0.95] text-white max-w-5xl">
+            Let&apos;s create <span className="italic text-[var(--nf-accent)]">together.</span>
+          </h2>
+        </Reveal>
+        <Reveal delay={0.2}>
+          <p className="mt-8 text-lg text-white/60 max-w-xl">
+            Have a project in mind? Let&apos;s discuss how we can bring your vision to life through
+            compelling videography and photography.
+          </p>
+        </Reveal>
 
-        <div className="flex flex-wrap justify-center gap-6 mb-12">
+        <Reveal delay={0.3}>
           <a
             href="mailto:nayeemannoor@gmail.com"
-            className="flex items-center gap-2 text-gray-300 hover:text-white transition-colors"
+            className="group mt-14 inline-flex items-center gap-4 border-b border-white/25 pb-3 text-2xl md:text-4xl text-white hover:border-[var(--nf-accent)] transition-colors break-all"
           >
-            <Mail size={20} />
-            <span>nayeemannoor@gmail.com</span>
+            nayeemannoor@gmail.com
+            <ArrowUpRight className="shrink-0 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 text-[var(--nf-accent)]" size={32} />
           </a>
-          <a
-            href="tel:+447498840388"
-            className="flex items-center gap-2 text-gray-300 hover:text-white transition-colors"
-          >
-            <Phone size={20} />
-            <span>+44 7498 840388</span>
-          </a>
-        </div>
+        </Reveal>
 
-        <div className="flex justify-center gap-4 mb-12">
-          <Button
-            size="lg"
-            variant="outline"
-            className="border-white text-white hover:bg-white hover:text-black"
-            asChild
-          >
-            <a href="https://www.instagram.com/nayeemfilms/" target="_blank" rel="noopener noreferrer" className="flex items-center !text-black">
-              <Instagram size={20} className="mr-2" />
-              Instagram - NayeemFilms
-            </a>
-          </Button>
-          <Button
-            size="lg"
-            variant="outline"
-            className="border-white text-black hover:bg-white hover:text-black"
-            asChild
-          >
-            <a href="https://www.youtube.com/@TheAnnoor" target="_blank" rel="noopener noreferrer">
-              <Youtube size={20} className="mr-2" />
-              YouTube
-            </a>
-          </Button>
-        </div>
+        <Reveal delay={0.4}>
+          <div className="mt-12 flex flex-wrap gap-3">
+            {[
+              { href: 'tel:+447498840388', icon: Phone, label: '+44 7498 840388' },
+              { href: 'https://www.instagram.com/nayeemfilms/', icon: Instagram, label: 'Instagram', external: true },
+              { href: 'https://www.youtube.com/@TheAnnoor', icon: Youtube, label: 'YouTube', external: true },
+            ].map(({ href, icon: Icon, label, external }) => (
+              <a
+                key={label}
+                href={href}
+                {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                className="flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm text-white/80 hover:bg-white hover:text-black transition-colors"
+              >
+                <Icon size={17} />
+                {label}
+              </a>
+            ))}
+          </div>
+        </Reveal>
 
-        <div className="border-t border-gray-800 pt-8">
-          <p className="text-gray-400">
-            © 2026 <span className="font-mono font-bold">NayeemFilms</span>. All rights reserved.
-          </p>
+        <div className="mt-28 border-t border-white/10 pt-8 flex flex-col sm:flex-row justify-between gap-2 text-sm text-white/40">
+          <p>© 2026 NayeemFilms. All rights reserved.</p>
+          <p>Videography &amp; Photography</p>
         </div>
       </div>
     </section>

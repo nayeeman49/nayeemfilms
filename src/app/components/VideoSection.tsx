@@ -1,86 +1,82 @@
-import { Play } from 'lucide-react';
-import documentaryThumbnail from 'figma:asset/f1d95e98c18484f3f027b85108c0bafb99bd9f52.png';
+import { ArrowUpRight, Play } from 'lucide-react';
+import { motion } from 'motion/react';
+import { Reveal } from './Reveal';
 import commercialThumbnail from 'figma:asset/e5e4bb54a78e3e3cebdd55a61213850807ebd4fa.png';
-import photo15 from '../../imports/P1097024.JPG';
-import photo16 from '../../imports/P1107269.JPG';
-import photo17 from '../../imports/P1096486.JPG';
-import photo18 from '../../imports/P1096482.JPG';
-import photo19 from '../../imports/P1096539.JPG';
-import photo20 from '../../imports/P1096481.JPG';
-import photo21 from '../../imports/weddingphoto1.JPG';
-import photo22 from '../../imports/mt1.JPG';
-import photo23 from '../../imports/tokyo.jpg';
+import weddingThumb from '../../imports/weddingphoto1.JPG';
+import eventThumb from '../../imports/mt1.JPG';
+import tokyoThumb from '../../imports/tokyo.jpg';
+
+const videos = [
+  { id: 1, title: 'Cinematic Wedding Film', thumbnail: weddingThumb, duration: '3:45', videoUrl: 'https://youtu.be/b0znpMathaA' },
+  { id: 2, title: 'Commercial Production', thumbnail: commercialThumbnail, duration: '2:30', videoUrl: 'https://youtu.be/sr7_K2MDY4Q' },
+  { id: 3, title: 'Documentaries and Vlogs', thumbnail: tokyoThumb, duration: '5:20', videoUrl: 'https://www.youtube.com/watch?v=fr2C4qPumRQ' },
+  { id: 4, title: 'Event Highlights', thumbnail: eventThumb, duration: '4:15', videoUrl: 'https://www.youtube.com/shorts/-iQoYE6Cw1M' },
+];
 
 export function VideoSection() {
-  const videos = [
-    {
-      id: 1,
-      title: 'Cinematic Wedding Film',
-      thumbnail: photo21 ,
-      duration: '3:45',
-      videoUrl: 'https://youtu.be/b0znpMathaA',
-    },
-    {
-      id: 2,
-      title: 'Commercial Production',
-      thumbnail: commercialThumbnail,
-      duration: '2:30',
-      videoUrl: 'https://youtu.be/sr7_K2MDY4Q',
-    },
-    {
-      id: 3,
-      title: 'Documentaries and Vlogs',
-      thumbnail: photo23,
-      duration: '5:20',
-      videoUrl: 'https://www.youtube.com/watch?v=fr2C4qPumRQ',
-    },
-    {
-      id: 4,
-      title: 'Event Highlights',
-      thumbnail: photo22,
-      duration: '4:15',
-      videoUrl: 'https://www.youtube.com/shorts/-iQoYE6Cw1M',
-    },
-  ];
-
   return (
-    <section id="videos" className="py-20 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl mb-4">Video Portfolio</h2>
-          <p className="text-xl text-gray-600">
-            A collection of cinematic stories and visual narratives
-          </p>
+    <section id="videos" className="py-28 md:py-40 bg-[var(--nf-surface)]">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">
+          <div>
+            <Reveal><p className="nf-eyebrow mb-6">Selected films</p></Reveal>
+            <Reveal delay={0.1}>
+              <h2 className="font-display text-5xl md:text-7xl text-white leading-none">
+                Video <span className="italic text-[var(--nf-accent)]">portfolio</span>
+              </h2>
+            </Reveal>
+          </div>
+          <Reveal delay={0.2}>
+            <p className="text-white/55 max-w-sm">A collection of cinematic stories and visual narratives.</p>
+          </Reveal>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {videos.map((video) => (
-            <a
-              key={video.id}
-              href={video.videoUrl || '#'}
-              target={video.videoUrl ? '_blank' : undefined}
-              rel={video.videoUrl ? 'noopener noreferrer' : undefined}
-              className="relative group cursor-pointer overflow-hidden rounded-lg shadow-lg hover:shadow-2xl transition-shadow block"
-            >
-              <div className="aspect-video relative">
-                <img
-                  src={video.thumbnail}
-                  alt={video.title}
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-black/40 group-hover:bg-black/50 transition-colors flex items-center justify-center">
-                  <div className="w-16 h-16 rounded-full bg-white/90 flex items-center justify-center group-hover:scale-110 transition-transform">
-                    <Play size={28} className="text-black ml-1" fill="black" />
-                  </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-14">
+          {videos.map((video, i) => (
+            <Reveal key={video.id} delay={(i % 2) * 0.12} className={i % 2 === 1 ? 'md:mt-16' : ''}>
+              <motion.a
+                href={video.videoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover="hover"
+                initial="rest"
+                className="group block"
+              >
+                <div className="relative aspect-video overflow-hidden rounded-2xl bg-black">
+                  <motion.img
+                    src={video.thumbnail}
+                    alt={video.title}
+                    loading="lazy"
+                    decoding="async"
+                    variants={{ rest: { scale: 1 }, hover: { scale: 1.06 } }}
+                    transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                    className="h-full w-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity" />
+                  <motion.div
+                    variants={{ rest: { scale: 0.85, opacity: 0.9 }, hover: { scale: 1, opacity: 1 } }}
+                    className="absolute inset-0 flex items-center justify-center"
+                  >
+                    <span className="flex h-20 w-20 items-center justify-center rounded-full bg-white/15 backdrop-blur-md border border-white/30 group-hover:bg-[var(--nf-accent)] group-hover:border-transparent transition-colors">
+                      <Play size={26} className="ml-1 text-white group-hover:text-black" fill="currentColor" />
+                    </span>
+                  </motion.div>
+                  <span className="absolute top-4 left-4 text-xs tracking-[0.2em] text-white/80 font-medium">
+                    {String(video.id).padStart(2, '0')}
+                  </span>
+                  <span className="absolute bottom-4 right-4 rounded-full bg-black/60 backdrop-blur px-3 py-1 text-xs text-white">
+                    {video.duration}
+                  </span>
                 </div>
-                <div className="absolute bottom-4 right-4 bg-black/80 px-3 py-1 rounded text-white text-sm">
-                  {video.duration}
+                <div className="mt-5 flex items-center justify-between">
+                  <h3 className="font-display text-3xl text-white">{video.title}</h3>
+                  <ArrowUpRight
+                    className="text-white/40 transition-all duration-300 group-hover:text-[var(--nf-accent)] group-hover:translate-x-1 group-hover:-translate-y-1"
+                    size={26}
+                  />
                 </div>
-              </div>
-              <div className="p-4 bg-white">
-                <h3 className="text-xl">{video.title}</h3>
-              </div>
-            </a>
+              </motion.a>
+            </Reveal>
           ))}
         </div>
       </div>
