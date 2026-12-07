@@ -64,19 +64,19 @@ export function PhotoGallery() {
   }, [lightbox, next]);
 
   return (
-    <section id="photos" className="py-28 md:py-40 bg-white">
+    <section id="photos" className="py-24 md:py-32 bg-black">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
           <div>
             <Reveal><p className="nf-eyebrow mb-6">Photography</p></Reveal>
             <Reveal delay={0.1}>
-              <h2 className="font-display text-5xl md:text-7xl text-[#0b1b3a] leading-none">
-                Photo <span className="nf-grad">gallery</span>
+              <h2 className="font-display text-5xl md:text-7xl text-white leading-none">
+                Photo <span className="text-[var(--nf-accent)]">gallery</span>
               </h2>
             </Reveal>
           </div>
           <Reveal delay={0.2}>
-            <p className="text-slate-600 max-w-sm">
+            <p className="text-white/75 max-w-sm">
               Taken from working with international productions and travelling.
             </p>
           </Reveal>
@@ -95,7 +95,7 @@ export function PhotoGallery() {
                   onMouseEnter={() => window.matchMedia('(hover: hover)').matches && setActive(i)}
                   animate={{ flexGrow: isActive ? 6 : 1 }}
                   transition={{ duration: 0.7, ease }}
-                  className={`relative min-h-0 min-w-0 basis-0 overflow-hidden rounded-2xl ${
+                  className={`relative min-h-0 min-w-0 basis-0 overflow-hidden rounded-3xl ${
                     isActive ? 'cursor-zoom-in' : 'cursor-pointer'
                   }`}
                 >
@@ -108,7 +108,7 @@ export function PhotoGallery() {
                   />
                   <div
                     className={`absolute inset-0 transition-opacity duration-500 ${
-                      isActive ? 'bg-gradient-to-t from-[#0b1b3a]/60 via-transparent to-transparent' : 'bg-[#0b1b3a]/55'
+                      isActive ? 'bg-gradient-to-t from-black/60 via-transparent to-transparent' : 'bg-black/55'
                     }`}
                   />
                   <span className="absolute bottom-4 left-5 text-xs tracking-[0.25em] text-white/90">
@@ -134,7 +134,7 @@ export function PhotoGallery() {
           <button
             onClick={() => setShowAll((v) => !v)}
             aria-expanded={showAll}
-            className="group flex items-center gap-3 rounded-full border border-slate-300 px-8 py-4 text-sm font-medium text-[#0b1b3a] hover:bg-[#0b1b3a] hover:text-white transition-colors"
+            className="group flex items-center gap-3 rounded-full nf-pill transition-colors"
           >
             <motion.span animate={{ rotate: showAll ? 45 : 0 }} className="flex">
               <Plus size={18} />
@@ -162,7 +162,7 @@ export function PhotoGallery() {
                     initial={{ opacity: 0, y: 40, scale: 0.97 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{ duration: 0.7, delay: Math.min(i, 12) * 0.05, ease }}
-                    className="group relative mb-3 md:mb-4 block w-full overflow-hidden rounded-xl shadow-lg shadow-blue-900/10 break-inside-avoid cursor-zoom-in"
+                    className="group relative mb-3 md:mb-4 block w-full overflow-hidden rounded-xl border border-[var(--nf-accent)]/20 break-inside-avoid cursor-zoom-in"
                   >
                     <img
                       src={src}
@@ -171,7 +171,7 @@ export function PhotoGallery() {
                       decoding="async"
                       className="w-full h-auto transition-transform duration-700 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-black/0 group-hover:bg-blue-900/20 transition-colors duration-500" />
+                    <div className="absolute inset-0 bg-black/0 group-hover:bg-[var(--nf-accent)]/15 transition-colors duration-500" />
                   </motion.button>
                 ))}
               </div>

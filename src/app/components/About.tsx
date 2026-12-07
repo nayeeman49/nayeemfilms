@@ -1,79 +1,64 @@
-import { Camera, Film, Award } from 'lucide-react';
+import { motion } from 'motion/react';
 import { Reveal } from './Reveal';
-
-const features = [
-  {
-    icon: Film,
-    title: 'Videography',
-    description: 'Compelling visual stories that resonate, from weddings and events to commercial and documentary work.',
-  },
-  {
-    icon: Camera,
-    title: 'Photography',
-    description: 'Authentic moments captured with artistic vision and technical precision.',
-  },
-  {
-    icon: Award,
-    title: 'Professional',
-    description: 'High-quality results delivered with attention to detail, creativity and care.',
-  },
-];
-
-const marquee = ['Weddings', 'Commercial', 'Documentary', 'Travel', 'Events', 'Photography', 'Vlogs'];
+import portrait from '../../imports/590405332_18547739671028874_7435867602656436346_n.jpg';
 
 export function About() {
   return (
-    <>
-      <div className="border-y border-slate-200 overflow-hidden py-5 bg-[var(--nf-surface)]">
-        <div className="nf-marquee flex w-max gap-12 whitespace-nowrap">
-          {[...marquee, ...marquee, ...marquee, ...marquee].map((item, i) => (
-            <span key={i} className="font-display text-3xl text-blue-900/25 flex items-center gap-12">
-              {item}
-              <span className="text-[var(--nf-accent)] text-lg">✦</span>
-            </span>
-          ))}
-        </div>
-      </div>
+    <section id="about" className="relative bg-black py-24 md:py-32">
+      <div className="max-w-6xl mx-auto px-6 lg:px-10">
+        <Reveal className="text-center mb-24 md:mb-32">
+          <p className="font-display text-[clamp(1.6rem,5vw,3.6rem)] leading-tight tracking-[0.25em] text-white">
+            Nayeem
+            <br />
+            Films<span className="text-[var(--nf-accent)]">.</span>
+          </p>
+        </Reveal>
 
-      <section id="about" className="py-28 md:py-40 bg-[var(--nf-bg)]">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-16">
-          <div className="lg:col-span-7">
+        <div className="grid md:grid-cols-2 gap-14 items-center">
+          <div>
             <Reveal>
-              <p className="nf-eyebrow mb-6">About</p>
+              <h2 className="font-display text-4xl md:text-5xl text-white mb-8">Meet Nayeem!</h2>
             </Reveal>
             <Reveal delay={0.1}>
-              <h2 className="font-display text-5xl md:text-7xl leading-[1.02] text-[#0b1b3a]">
-                Cinematic visual narratives that capture the{' '}
-                <span className="nf-grad">essence</span> of every moment.
-              </h2>
+              <p className="text-lg font-medium leading-relaxed text-white/90 max-w-lg">
+                Nayeem Films is a videographer and photographer making cinematic visual
+                narratives that capture the essence of every moment. With years of experience
+                across weddings, events, commercial work and travel, the goal is simple: footage and
+                photos that look great, but also connect, engage and get shared.
+              </p>
             </Reveal>
             <Reveal delay={0.2}>
-              <p className="mt-10 text-lg text-slate-600 max-w-xl leading-relaxed">
-                With years of experience in both videography and photography, I bring a cinematic
-                eye and a calm, collaborative approach to every project — big or small.
-              </p>
+              <button className="nf-pill mt-10" onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}>
+                Work with me
+              </button>
             </Reveal>
           </div>
 
-          <div className="lg:col-span-5 lg:pt-16">
-            {features.map((feature, i) => (
-              <Reveal key={feature.title} delay={i * 0.12}>
-                <div className="group flex gap-6 py-8 border-t border-slate-200 last:border-b transition-colors hover:border-[var(--nf-accent)]">
-                  <feature.icon
-                    size={28}
-                    className="shrink-0 text-slate-300 transition-colors group-hover:text-[var(--nf-accent)]"
-                    strokeWidth={1.4}
-                  />
-                  <div>
-                    <h3 className="font-display text-3xl text-[#0b1b3a] mb-2">{feature.title}</h3>
-                    <p className="text-slate-600 leading-relaxed">{feature.description}</p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <Reveal delay={0.15}>
+            <div className="relative mx-auto w-full max-w-sm">
+              <div className="aspect-[4/5] overflow-hidden rounded-sm">
+                <img src={portrait} alt="Nayeem" className="h-full w-full object-cover" loading="lazy" />
+              </div>
+              <motion.div
+                animate={{ y: [0, -8, 0] }}
+                transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+                className="nf-badge absolute -left-6 md:-left-16 top-8 px-5 py-3 text-center"
+              >
+                <p className="text-2xl font-bold leading-none">Video</p>
+                <p className="text-[0.6rem] tracking-widest mt-1">WEDDINGS &amp; EVENTS</p>
+              </motion.div>
+              <motion.div
+                animate={{ y: [0, 8, 0] }}
+                transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+                className="nf-badge absolute -right-6 md:-right-14 top-8 px-5 py-3 text-center"
+              >
+                <p className="text-2xl font-bold leading-none">Photo</p>
+                <p className="text-[0.6rem] tracking-widest mt-1">TRAVEL &amp; BRANDS</p>
+              </motion.div>
+            </div>
+          </Reveal>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

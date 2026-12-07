@@ -4,42 +4,61 @@
 
 /* ---- NayeemFilms design layer ---- */
 :root {
-  --nf-bg: #ffffff;
-  --nf-surface: #f1f6ff;
-  --nf-line: #dbe6fb;
-  --nf-text: #0b1b3a;
-  --nf-muted: #52607d;
-  --nf-accent: #2563eb;
+  --nf-bg: #000000;
+  --nf-surface: #0b0b0d;
+  --nf-text: #ffffff;
+  --nf-muted: rgba(255, 255, 255, 0.72);
+  --nf-accent: #56c8e6;
 }
 
 html { scroll-behavior: smooth; }
 
 body {
-  background: var(--nf-bg);
-  color: var(--nf-text);
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background: #000;
+  color: #fff;
+  font-family: 'Poppins', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
-::selection { background: var(--nf-accent); color: #0a0a0b; }
+::selection { background: var(--nf-accent); color: #000; }
 
-.font-display { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 700; letter-spacing: -0.04em; }
-.nf-grad { background: linear-gradient(90deg, #2563eb, #06b6d4); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.nf-grad-light { background: linear-gradient(90deg, #7cb7ff, #5eead4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.font-display { font-family: 'Poppins', system-ui, sans-serif; font-weight: 700; letter-spacing: -0.01em; text-transform: uppercase; }
 
 .nf-eyebrow {
-  font-size: 0.72rem;
-  letter-spacing: 0.22em;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
   font-weight: 600;
   text-transform: uppercase;
   color: var(--nf-accent);
 }
 
-.nf-grain::after {
-  content: '';
-  position: absolute; inset: 0; pointer-events: none; opacity: 0.07;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+/* Cyan outlined pill button */
+.nf-pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  border: 3px solid var(--nf-accent);
+  border-radius: 9999px;
+  padding: 0.85rem 2.4rem;
+  font-size: 0.9rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: #fff; background: transparent;
+  transition: background-color .3s, color .3s, box-shadow .3s, transform .3s;
 }
+.nf-pill:hover { background: var(--nf-accent); color: #000; box-shadow: 0 0 30px rgba(86,200,230,.45); transform: translateY(-2px); }
+
+/* Cyan outlined badge / card */
+.nf-badge {
+  border: 2px solid var(--nf-accent);
+  border-radius: 1rem;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 24px rgba(86,200,230,.25);
+}
+.nf-card {
+  border: 2px solid rgba(86,200,230,.35);
+  border-radius: 1.25rem;
+  background: var(--nf-surface);
+  transition: border-color .3s, box-shadow .3s, transform .3s;
+}
+.nf-card:hover { border-color: var(--nf-accent); box-shadow: 0 0 36px rgba(86,200,230,.2); transform: translateY(-4px); }
 
 @keyframes nf-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .nf-marquee { animation: nf-marquee 40s linear infinite; }

@@ -3,17 +3,17 @@ import { Reveal } from './Reveal';
 
 export function Contact() {
   return (
-    <section id="contact" className="relative overflow-hidden py-28 md:py-40 bg-gradient-to-br from-blue-600 via-blue-600 to-indigo-700">
-      <div className="pointer-events-none absolute left-1/2 top-0 h-[500px] w-[900px] -translate-x-1/2 rounded-full bg-cyan-300/25 blur-[140px]" />
-      <div className="relative max-w-7xl mx-auto px-6 lg:px-10">
-        <Reveal><p className="nf-eyebrow mb-6 !text-sky-200">Contact</p></Reveal>
+    <section id="contact" className="relative overflow-hidden bg-black py-24 md:py-32">
+      <div className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[800px] -translate-x-1/2 rounded-full bg-[var(--nf-accent)]/15 blur-[140px]" />
+      <div className="relative max-w-4xl mx-auto px-6 lg:px-10 text-center">
+        <Reveal><p className="nf-eyebrow mb-4">Contact</p></Reveal>
         <Reveal delay={0.1}>
-          <h2 className="font-display text-5xl md:text-7xl lg:text-8xl leading-[1] text-white max-w-5xl">
-            Let&apos;s create <span className="text-cyan-200">together.</span>
+          <h2 className="font-display text-4xl md:text-6xl text-white leading-tight">
+            Let&apos;s create <span className="text-[var(--nf-accent)]">together</span>
           </h2>
         </Reveal>
         <Reveal delay={0.2}>
-          <p className="mt-8 text-lg text-blue-100 max-w-xl">
+          <p className="mt-6 text-lg font-medium text-white/80 max-w-xl mx-auto">
             Have a project in mind? Let&apos;s discuss how we can bring your vision to life through
             compelling videography and photography.
           </p>
@@ -22,26 +22,21 @@ export function Contact() {
         <Reveal delay={0.3}>
           <a
             href="mailto:nayeemannoor@gmail.com"
-            className="group mt-14 inline-flex items-center gap-4 border-b border-white/25 pb-3 text-2xl md:text-4xl text-white hover:border-white transition-colors break-all"
+            className="group mt-12 inline-flex items-center gap-3 border-b-2 border-white/30 pb-2 text-xl md:text-3xl font-semibold text-white hover:border-[var(--nf-accent)] transition-colors break-all"
           >
             nayeemannoor@gmail.com
-            <ArrowUpRight className="shrink-0 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 text-cyan-200" size={32} />
+            <ArrowUpRight className="shrink-0 text-[var(--nf-accent)] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" size={28} />
           </a>
         </Reveal>
 
         <Reveal delay={0.4}>
-          <div className="mt-12 flex flex-wrap gap-3">
+          <div className="mt-12 flex flex-wrap justify-center gap-4">
             {[
               { href: 'tel:+447498840388', icon: Phone, label: '+44 7498 840388' },
               { href: 'https://www.instagram.com/nayeemfilms/', icon: Instagram, label: 'Instagram', external: true },
               { href: 'https://www.youtube.com/@TheAnnoor', icon: Youtube, label: 'YouTube', external: true },
             ].map(({ href, icon: Icon, label, external }) => (
-              <a
-                key={label}
-                href={href}
-                {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                className="flex items-center gap-2 rounded-full border border-white/40 px-6 py-3 text-sm text-white hover:bg-white hover:text-blue-700 transition-colors"
-              >
+              <a key={label} href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="nf-pill !px-7 !py-3 !text-sm">
                 <Icon size={17} />
                 {label}
               </a>
@@ -49,7 +44,7 @@ export function Contact() {
           </div>
         </Reveal>
 
-        <div className="mt-28 border-t border-white/20 pt-8 flex flex-col sm:flex-row justify-between gap-2 text-sm text-blue-200">
+        <div className="mt-24 border-t border-white/10 pt-8 flex flex-col sm:flex-row justify-between gap-2 text-sm text-white/50">
           <p>© 2026 NayeemFilms. All rights reserved.</p>
           <p>Videography &amp; Photography</p>
         </div>

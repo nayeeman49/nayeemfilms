@@ -15,19 +15,19 @@ const videos = [
 
 export function VideoSection() {
   return (
-    <section id="videos" className="py-28 md:py-40 bg-[var(--nf-surface)]">
+    <section id="videos" className="py-24 md:py-32 bg-black">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">
           <div>
             <Reveal><p className="nf-eyebrow mb-6">Selected films</p></Reveal>
             <Reveal delay={0.1}>
-              <h2 className="font-display text-5xl md:text-7xl text-[#0b1b3a] leading-none">
-                Video <span className="nf-grad">portfolio</span>
+              <h2 className="font-display text-5xl md:text-7xl text-white leading-none">
+                Video <span className="text-[var(--nf-accent)]">portfolio</span>
               </h2>
             </Reveal>
           </div>
           <Reveal delay={0.2}>
-            <p className="text-slate-600 max-w-sm">A collection of cinematic stories and visual narratives.</p>
+            <p className="text-white/75 max-w-sm">A collection of cinematic stories and visual narratives.</p>
           </Reveal>
         </div>
 
@@ -42,7 +42,7 @@ export function VideoSection() {
                 initial="rest"
                 className="group block"
               >
-                <div className="relative aspect-video overflow-hidden rounded-2xl bg-slate-200 shadow-xl shadow-blue-900/10">
+                <div className="relative aspect-video overflow-hidden rounded-3xl bg-[#111] border-2 border-[var(--nf-accent)]/40 group-hover:border-[var(--nf-accent)] transition-colors">
                   <motion.img
                     src={video.thumbnail}
                     alt={video.title}
@@ -52,7 +52,7 @@ export function VideoSection() {
                     transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
                     className="h-full w-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0b1b3a]/70 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity" />
                   <motion.div
                     variants={{ rest: { scale: 0.85, opacity: 0.9 }, hover: { scale: 1, opacity: 1 } }}
                     className="absolute inset-0 flex items-center justify-center"
@@ -69,9 +69,9 @@ export function VideoSection() {
                   </span>
                 </div>
                 <div className="mt-5 flex items-center justify-between">
-                  <h3 className="font-display text-2xl md:text-3xl text-[#0b1b3a]">{video.title}</h3>
+                  <h3 className="font-display text-xl md:text-2xl text-white">{video.title}</h3>
                   <ArrowUpRight
-                    className="text-slate-400 transition-all duration-300 group-hover:text-[var(--nf-accent)] group-hover:translate-x-1 group-hover:-translate-y-1"
+                    className="text-white/60 transition-all duration-300 group-hover:text-[var(--nf-accent)] group-hover:translate-x-1 group-hover:-translate-y-1"
                     size={26}
                   />
                 </div>
