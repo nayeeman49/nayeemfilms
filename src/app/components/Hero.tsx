@@ -26,7 +26,7 @@ export function Hero() {
           className="h-full w-full object-cover"
         />
       </motion.div>
-      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-[#0a0a0b]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0b1b3a]/60 via-[#0b1b3a]/25 to-[#0b1b3a]/85" />
 
       <motion.div
         style={{ y: textY, opacity: fade }}
@@ -36,16 +36,16 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.5, ease }}
-          className="nf-eyebrow mb-6"
+          className="nf-eyebrow mb-6 !text-sky-300"
         >
           Videography &amp; Photography — Based in Surrey, UK
         </motion.p>
 
-        <h1 className="font-display text-[clamp(3.5rem,11vw,10rem)] leading-[0.92] text-white">
+        <h1 className="font-display text-[clamp(3rem,9.5vw,8.5rem)] leading-[0.95] text-white">
           {['Stories', 'worth', 'watching.'].map((word, i) => (
             <span key={word} className="inline-block overflow-hidden align-bottom mr-[0.25em] pb-[0.08em]">
               <motion.span
-                className={`inline-block ${i === 2 ? 'italic text-[var(--nf-accent)]' : ''}`}
+                className={`inline-block ${i === 2 ? 'nf-grad-light' : ''}`}
                 initial={{ y: '110%' }}
                 animate={{ y: 0 }}
                 transition={{ duration: 1, delay: 0.6 + i * 0.12, ease }}
@@ -64,13 +64,13 @@ export function Hero() {
         >
           <button
             onClick={() => go('videos')}
-            className="rounded-full bg-white text-black px-8 py-3.5 text-sm font-medium hover:bg-[var(--nf-accent)] transition-colors"
+            className="rounded-full bg-[var(--nf-accent)] text-white px-8 py-3.5 text-sm font-semibold shadow-lg shadow-blue-600/30 hover:bg-blue-500 transition-colors"
           >
             Watch the films
           </button>
           <button
             onClick={() => go('photos')}
-            className="rounded-full border border-white/30 text-white px-8 py-3.5 text-sm font-medium backdrop-blur-sm hover:bg-white/10 transition-colors"
+            className="rounded-full border border-white/30 text-white px-8 py-3.5 text-sm font-semibold backdrop-blur-sm hover:bg-white/10 transition-colors"
           >
             Browse photography
           </button>

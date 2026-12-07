@@ -4,12 +4,12 @@
 
 /* ---- NayeemFilms design layer ---- */
 :root {
-  --nf-bg: #0a0a0b;
-  --nf-surface: #131315;
-  --nf-line: rgba(255, 255, 255, 0.1);
-  --nf-text: #f4f1ea;
-  --nf-muted: rgba(244, 241, 234, 0.6);
-  --nf-accent: #e8c27a;
+  --nf-bg: #ffffff;
+  --nf-surface: #f1f6ff;
+  --nf-line: #dbe6fb;
+  --nf-text: #0b1b3a;
+  --nf-muted: #52607d;
+  --nf-accent: #2563eb;
 }
 
 html { scroll-behavior: smooth; }
@@ -17,17 +17,20 @@ html { scroll-behavior: smooth; }
 body {
   background: var(--nf-bg);
   color: var(--nf-text);
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection { background: var(--nf-accent); color: #0a0a0b; }
 
-.font-display { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; letter-spacing: -0.02em; }
+.font-display { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 700; letter-spacing: -0.04em; }
+.nf-grad { background: linear-gradient(90deg, #2563eb, #06b6d4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.nf-grad-light { background: linear-gradient(90deg, #7cb7ff, #5eead4); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 .nf-eyebrow {
   font-size: 0.72rem;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.22em;
+  font-weight: 600;
   text-transform: uppercase;
   color: var(--nf-accent);
 }

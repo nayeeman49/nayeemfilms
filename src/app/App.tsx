@@ -7,7 +7,7 @@ import { Contact } from '@/app/components/Contact';
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#0a0a0b]">
+    <div className="min-h-screen bg-white">
       <Navigation />
       <Hero />
       <About />

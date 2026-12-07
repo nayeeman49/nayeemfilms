@@ -24,10 +24,10 @@ const marquee = ['Weddings', 'Commercial', 'Documentary', 'Travel', 'Events', 'P
 export function About() {
   return (
     <>
-      <div className="border-y border-white/10 overflow-hidden py-5 bg-[var(--nf-surface)]">
+      <div className="border-y border-slate-200 overflow-hidden py-5 bg-[var(--nf-surface)]">
         <div className="nf-marquee flex w-max gap-12 whitespace-nowrap">
           {[...marquee, ...marquee, ...marquee, ...marquee].map((item, i) => (
-            <span key={i} className="font-display text-3xl text-white/40 flex items-center gap-12">
+            <span key={i} className="font-display text-3xl text-blue-900/25 flex items-center gap-12">
               {item}
               <span className="text-[var(--nf-accent)] text-lg">✦</span>
             </span>
@@ -42,13 +42,13 @@ export function About() {
               <p className="nf-eyebrow mb-6">About</p>
             </Reveal>
             <Reveal delay={0.1}>
-              <h2 className="font-display text-5xl md:text-7xl leading-[1.02] text-white">
+              <h2 className="font-display text-5xl md:text-7xl leading-[1.02] text-[#0b1b3a]">
                 Cinematic visual narratives that capture the{' '}
-                <span className="italic text-[var(--nf-accent)]">essence</span> of every moment.
+                <span className="nf-grad">essence</span> of every moment.
               </h2>
             </Reveal>
             <Reveal delay={0.2}>
-              <p className="mt-10 text-lg text-white/60 max-w-xl leading-relaxed">
+              <p className="mt-10 text-lg text-slate-600 max-w-xl leading-relaxed">
                 With years of experience in both videography and photography, I bring a cinematic
                 eye and a calm, collaborative approach to every project — big or small.
               </p>
@@ -58,15 +58,15 @@ export function About() {
           <div className="lg:col-span-5 lg:pt-16">
             {features.map((feature, i) => (
               <Reveal key={feature.title} delay={i * 0.12}>
-                <div className="group flex gap-6 py-8 border-t border-white/10 last:border-b transition-colors hover:border-[var(--nf-accent)]/60">
+                <div className="group flex gap-6 py-8 border-t border-slate-200 last:border-b transition-colors hover:border-[var(--nf-accent)]">
                   <feature.icon
                     size={28}
-                    className="shrink-0 text-white/40 transition-colors group-hover:text-[var(--nf-accent)]"
+                    className="shrink-0 text-slate-300 transition-colors group-hover:text-[var(--nf-accent)]"
                     strokeWidth={1.4}
                   />
                   <div>
-                    <h3 className="font-display text-3xl text-white mb-2">{feature.title}</h3>
-                    <p className="text-white/55 leading-relaxed">{feature.description}</p>
+                    <h3 className="font-display text-3xl text-[#0b1b3a] mb-2">{feature.title}</h3>
+                    <p className="text-slate-600 leading-relaxed">{feature.description}</p>
                   </div>
                 </div>
               </Reveal>
