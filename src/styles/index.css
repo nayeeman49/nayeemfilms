@@ -5,10 +5,10 @@
 /* ---- NayeemFilms design layer ---- */
 :root {
   --nf-bg: #000000;
-  --nf-surface: #0b0b0d;
+  --nf-surface: #08090a;
   --nf-text: #ffffff;
   --nf-muted: rgba(255, 255, 255, 0.72);
-  --nf-accent: #56c8e6;
+  --nf-accent: #5cc8e8;
 }
 
 html { scroll-behavior: smooth; }
@@ -16,17 +16,17 @@ html { scroll-behavior: smooth; }
 body {
   background: #000;
   color: #fff;
-  font-family: 'Poppins', system-ui, sans-serif;
+  font-family: 'Manrope', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection { background: var(--nf-accent); color: #000; }
 
-.font-display { font-family: 'Poppins', system-ui, sans-serif; font-weight: 700; letter-spacing: -0.01em; text-transform: uppercase; }
+.font-display { font-family: 'Manrope', system-ui, sans-serif; font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; }
 
 .nf-eyebrow {
-  font-size: 0.75rem;
-  letter-spacing: 0.3em;
+  font-size: 0.7rem;
+  letter-spacing: 0.32em;
   font-weight: 600;
   text-transform: uppercase;
   color: var(--nf-accent);
@@ -34,31 +34,31 @@ body {
 
 /* Cyan outlined pill button */
 .nf-pill {
-  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-  border: 3px solid var(--nf-accent);
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+  border: 1px solid rgba(92,200,232,.7);
   border-radius: 9999px;
-  padding: 0.85rem 2.4rem;
-  font-size: 0.9rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-  color: #fff; background: transparent;
-  transition: background-color .3s, color .3s, box-shadow .3s, transform .3s;
+  padding: 0.95rem 2.2rem;
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+  color: #fff; background: rgba(255,255,255,.02);
+  transition: background-color .35s, color .35s, border-color .35s, box-shadow .35s;
 }
-.nf-pill:hover { background: var(--nf-accent); color: #000; box-shadow: 0 0 30px rgba(86,200,230,.45); transform: translateY(-2px); }
+.nf-pill:hover { background: var(--nf-accent); border-color: var(--nf-accent); color: #000; box-shadow: 0 8px 30px rgba(92,200,232,.25); }
 
 /* Cyan outlined badge / card */
 .nf-badge {
-  border: 2px solid var(--nf-accent);
-  border-radius: 1rem;
-  background: rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 0 24px rgba(86,200,230,.25);
+  border: 1px solid rgba(92,200,232,.55);
+  border-radius: 0.9rem;
+  background: rgba(8, 10, 12, 0.6);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 40px rgba(0,0,0,.4);
 }
 .nf-card {
-  border: 2px solid rgba(86,200,230,.35);
+  border: 1px solid rgba(255,255,255,.09);
   border-radius: 1.25rem;
-  background: var(--nf-surface);
+  background: linear-gradient(180deg, #0f1113, #08090a);
   transition: border-color .3s, box-shadow .3s, transform .3s;
 }
-.nf-card:hover { border-color: var(--nf-accent); box-shadow: 0 0 36px rgba(86,200,230,.2); transform: translateY(-4px); }
+.nf-card:hover { border-color: rgba(92,200,232,.55); box-shadow: 0 20px 50px rgba(0,0,0,.5); transform: translateY(-4px); }
 
 @keyframes nf-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .nf-marquee { animation: nf-marquee 40s linear infinite; }

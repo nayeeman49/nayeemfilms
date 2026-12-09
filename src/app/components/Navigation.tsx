@@ -47,10 +47,10 @@ export function Navigation() {
         scrolled || isOpen ? 'bg-black/80 backdrop-blur-xl border-b border-white/10' : 'bg-transparent border-b border-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 h-[4.5rem] flex items-center justify-between">
         <button onClick={() => go('home')} className="flex items-center gap-2 text-white" aria-label="NayeemFilms home">
-          <Aperture size={34} strokeWidth={2.2} className="text-[var(--nf-accent)]" />
-          <span className="hidden sm:block font-bold tracking-[0.12em] uppercase text-sm">NayeemFilms</span>
+          <Aperture size={30} strokeWidth={1.6} className="text-[var(--nf-accent)]" />
+          <span className="hidden sm:block font-semibold tracking-[0.28em] uppercase text-xs">Nayeem Films</span>
         </button>
 
         <div className="hidden md:flex items-center gap-10">
@@ -58,8 +58,8 @@ export function Navigation() {
             <button
               key={item.id}
               onClick={() => go(item.id)}
-              className={`text-sm font-semibold transition-colors hover:text-[var(--nf-accent)] ${
-                current === item.id ? 'text-[var(--nf-accent)]' : 'text-white'
+              className={`text-[0.8rem] font-medium tracking-[0.12em] uppercase transition-colors hover:text-white ${
+                current === item.id ? 'text-[var(--nf-accent)]' : 'text-white/70'
               }`}
             >
               {item.label}
@@ -80,7 +80,7 @@ export function Navigation() {
                 <button
                   key={item.id}
                   onClick={() => go(item.id)}
-                  className={`font-bold uppercase text-2xl py-3 text-left border-b border-white/10 ${current === item.id ? 'text-[var(--nf-accent)]' : 'text-white'}`}
+                  className={`font-display text-3xl py-3 text-left border-b border-white/10 ${current === item.id ? 'text-[var(--nf-accent)]' : 'text-white'}`}
                 >
                   {item.label}
                 </button>

@@ -19,7 +19,7 @@ export function Hero() {
           src={heroImage}
           alt=""
           initial={{ scale: 1.15, opacity: 0 }}
-          animate={{ scale: 1, opacity: 0.55 }}
+          animate={{ scale: 1, opacity: 0.5 }}
           transition={{ duration: 2.2, ease }}
           className="h-full w-full object-cover"
         />
@@ -31,16 +31,16 @@ export function Hero() {
           initial={{ opacity: 0, scale: 0.6, rotate: -90 }}
           animate={{ opacity: 1, scale: 1, rotate: 0 }}
           transition={{ duration: 1.1, delay: 0.3, ease }}
-          className="mb-8 text-[var(--nf-accent)]"
+          className="mb-10 text-[var(--nf-accent)]"
         >
-          <Aperture size={72} strokeWidth={1.6} />
+          <Aperture size={52} strokeWidth={1.1} />
         </motion.div>
 
         <motion.h1
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.5, ease }}
-          className="font-display text-[clamp(2.4rem,7vw,5.5rem)] leading-[1.02] text-white"
+          className="font-display text-[clamp(3rem,9vw,7.5rem)] leading-[0.98] text-white"
         >
           Nayeem Films
         </motion.h1>
@@ -48,15 +48,15 @@ export function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.65, ease }}
-          className="mt-2 text-[clamp(1.2rem,3.2vw,2.4rem)] font-semibold text-white"
+          className="mt-5 text-[clamp(1rem,2vw,1.4rem)] font-light tracking-[0.02em] text-white/85"
         >
-          Videography &amp; photography that tells your story
+          Videography &amp; photography, told cinematically
         </motion.p>
         <motion.p
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.8, ease }}
-          className="mt-8 max-w-xl text-lg md:text-xl font-medium leading-relaxed text-white/90"
+          className="mt-4 max-w-lg text-base font-light leading-relaxed text-white/60"
         >
           Cinematic films and photos for weddings, events, brands and travel.
         </motion.p>
@@ -65,7 +65,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 1, ease }}
-          className="mt-12 flex flex-wrap justify-center gap-6"
+          className="mt-12 flex flex-wrap justify-center gap-4"
         >
           <button className="nf-pill" onClick={() => go('videos')}>Our work</button>
           <button className="nf-pill" onClick={() => go('contact')}>Let&apos;s talk</button>

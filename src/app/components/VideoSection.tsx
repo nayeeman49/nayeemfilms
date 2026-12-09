@@ -21,13 +21,13 @@ export function VideoSection() {
           <div>
             <Reveal><p className="nf-eyebrow mb-6">Selected films</p></Reveal>
             <Reveal delay={0.1}>
-              <h2 className="font-display text-5xl md:text-7xl text-white leading-none">
+              <h2 className="font-display text-4xl md:text-6xl text-white leading-none">
                 Video <span className="text-[var(--nf-accent)]">portfolio</span>
               </h2>
             </Reveal>
           </div>
           <Reveal delay={0.2}>
-            <p className="text-white/75 max-w-sm">A collection of cinematic stories and visual narratives.</p>
+            <p className="text-sm font-light text-white/60 max-w-sm">A collection of cinematic stories and visual narratives.</p>
           </Reveal>
         </div>
 
@@ -42,7 +42,7 @@ export function VideoSection() {
                 initial="rest"
                 className="group block"
               >
-                <div className="relative aspect-video overflow-hidden rounded-3xl bg-[#111] border-2 border-[var(--nf-accent)]/40 group-hover:border-[var(--nf-accent)] transition-colors">
+                <div className="relative aspect-video overflow-hidden rounded-3xl bg-[#111] border border-white/10 group-hover:border-[var(--nf-accent)]/60 transition-colors">
                   <motion.img
                     src={video.thumbnail}
                     alt={video.title}
@@ -69,7 +69,7 @@ export function VideoSection() {
                   </span>
                 </div>
                 <div className="mt-5 flex items-center justify-between">
-                  <h3 className="font-display text-xl md:text-2xl text-white">{video.title}</h3>
+                  <h3 className="font-display text-xl md:text-2xl tracking-tight text-white">{video.title}</h3>
                   <ArrowUpRight
                     className="text-white/60 transition-all duration-300 group-hover:text-[var(--nf-accent)] group-hover:translate-x-1 group-hover:-translate-y-1"
                     size={26}

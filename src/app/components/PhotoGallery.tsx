@@ -70,13 +70,13 @@ export function PhotoGallery() {
           <div>
             <Reveal><p className="nf-eyebrow mb-6">Photography</p></Reveal>
             <Reveal delay={0.1}>
-              <h2 className="font-display text-5xl md:text-7xl text-white leading-none">
+              <h2 className="font-display text-4xl md:text-6xl text-white leading-none">
                 Photo <span className="text-[var(--nf-accent)]">gallery</span>
               </h2>
             </Reveal>
           </div>
           <Reveal delay={0.2}>
-            <p className="text-white/75 max-w-sm">
+            <p className="text-sm font-light text-white/60 max-w-sm">
               Taken from working with international productions and travelling.
             </p>
           </Reveal>
@@ -162,7 +162,7 @@ export function PhotoGallery() {
                     initial={{ opacity: 0, y: 40, scale: 0.97 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{ duration: 0.7, delay: Math.min(i, 12) * 0.05, ease }}
-                    className="group relative mb-3 md:mb-4 block w-full overflow-hidden rounded-xl border border-[var(--nf-accent)]/20 break-inside-avoid cursor-zoom-in"
+                    className="group relative mb-3 md:mb-4 block w-full overflow-hidden rounded-xl border border-white/10 break-inside-avoid cursor-zoom-in"
                   >
                     <img
                       src={src}

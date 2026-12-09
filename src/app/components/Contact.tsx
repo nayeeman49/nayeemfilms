@@ -8,12 +8,12 @@ export function Contact() {
       <div className="relative max-w-4xl mx-auto px-6 lg:px-10 text-center">
         <Reveal><p className="nf-eyebrow mb-4">Contact</p></Reveal>
         <Reveal delay={0.1}>
-          <h2 className="font-display text-4xl md:text-6xl text-white leading-tight">
+          <h2 className="font-display text-4xl md:text-7xl text-white">
             Let&apos;s create <span className="text-[var(--nf-accent)]">together</span>
           </h2>
         </Reveal>
         <Reveal delay={0.2}>
-          <p className="mt-6 text-lg font-medium text-white/80 max-w-xl mx-auto">
+          <p className="mt-6 text-base font-light leading-relaxed text-white/60 max-w-xl mx-auto">
             Have a project in mind? Let&apos;s discuss how we can bring your vision to life through
             compelling videography and photography.
           </p>
@@ -22,7 +22,7 @@ export function Contact() {
         <Reveal delay={0.3}>
           <a
             href="mailto:nayeemannoor@gmail.com"
-            className="group mt-12 inline-flex items-center gap-3 border-b-2 border-white/30 pb-2 text-xl md:text-3xl font-semibold text-white hover:border-[var(--nf-accent)] transition-colors break-all"
+            className="group mt-12 inline-flex items-center gap-3 border-b border-white/30 pb-2 text-xl md:text-3xl font-light tracking-tight text-white hover:border-[var(--nf-accent)] transition-colors break-all"
           >
             nayeemannoor@gmail.com
             <ArrowUpRight className="shrink-0 text-[var(--nf-accent)] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" size={28} />
