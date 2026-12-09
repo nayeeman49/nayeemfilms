@@ -1,6 +1,6 @@
 import { Menu, X, Aperture } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'motion/react';
 
 const navItems = [
   { id: 'home', label: 'Home' },
@@ -11,7 +11,10 @@ const navItems = [
   { id: 'contact', label: 'Contact' },
 ];
 
-export function Navigation() {
+export function Navigation({ start = true }: { start?: boolean }) {
+  const { scrollY, scrollYProgress } = useScroll();
+  const logoRotate = useTransform(scrollY, (v) => v * 0.35);
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [current, setCurrent] = useState('home');
@@ -41,7 +44,7 @@ export function Navigation() {
   return (
     <motion.nav
       initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
+      animate={start ? { y: 0, opacity: 1 } : { y: -80, opacity: 0 }}
       transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
         scrolled || isOpen ? 'bg-black/80 backdrop-blur-xl border-b border-white/10' : 'bg-transparent border-b border-transparent'
@@ -49,7 +52,7 @@ export function Navigation() {
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-10 h-[4.5rem] flex items-center justify-between">
         <button onClick={() => go('home')} className="flex items-center gap-2 text-white" aria-label="NayeemFilms home">
-          <Aperture size={30} strokeWidth={1.6} className="text-[var(--nf-accent)]" />
+          <motion.span style={{ rotate: logoRotate }} className="flex text-[var(--nf-accent)]"><Aperture size={30} strokeWidth={1.6} /></motion.span>
           <span className="hidden sm:block font-semibold tracking-[0.28em] uppercase text-xs">Nayeem Films</span>
         </button>
 
@@ -89,6 +92,7 @@ export function Navigation() {
           </motion.div>
         )}
       </AnimatePresence>
+      <motion.div style={{ scaleX: progress }} className="absolute bottom-0 left-0 right-0 h-px origin-left bg-[var(--nf-accent)]" />
     </motion.nav>
   );
 }

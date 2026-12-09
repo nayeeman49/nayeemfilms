@@ -1,11 +1,13 @@
 import { ArrowUpRight, Instagram, Youtube, Phone } from 'lucide-react';
 import { Reveal } from './Reveal';
+import { FloatingMark } from './FloatingMark';
 
 export function Contact() {
   return (
     <section id="contact" className="relative overflow-hidden bg-black py-24 md:py-32">
       <div className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[800px] -translate-x-1/2 rounded-full bg-[var(--nf-accent)]/15 blur-[140px]" />
-      <div className="relative max-w-4xl mx-auto px-6 lg:px-10 text-center">
+      <FloatingMark className="-right-32 -bottom-20" size={420} speed={0.12} opacity={0.12} />
+      <div className="relative z-10 max-w-4xl mx-auto px-6 lg:px-10 text-center">
         <Reveal><p className="nf-eyebrow mb-4">Contact</p></Reveal>
         <Reveal delay={0.1}>
           <h2 className="font-display text-4xl md:text-7xl text-white">

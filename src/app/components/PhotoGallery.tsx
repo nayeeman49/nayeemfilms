@@ -31,6 +31,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, Plus, X } from 'lucide-react';
 import { Reveal } from './Reveal';
+import { FloatingMark } from './FloatingMark';
 
 const photos: string[] = [p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, p18, p19, p20, p21, p22, p23, p24, p25, p26, p27, p28];
 
@@ -64,8 +65,9 @@ export function PhotoGallery() {
   }, [lightbox, next]);
 
   return (
-    <section id="photos" className="py-24 md:py-32 bg-black">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10">
+    <section id="photos" className="relative overflow-hidden py-24 md:py-32 bg-black">
+      <FloatingMark className="-left-56 top-20" size={520} speed={-0.07} />
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
           <div>
             <Reveal><p className="nf-eyebrow mb-6">Photography</p></Reveal>

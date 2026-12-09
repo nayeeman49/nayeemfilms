@@ -1,11 +1,13 @@
 import { motion } from 'motion/react';
 import { Reveal } from './Reveal';
+import { FloatingMark } from './FloatingMark';
 import portrait from '../../imports/590405332_18547739671028874_7435867602656436346_n.jpg';
 
 export function About() {
   return (
-    <section id="about" className="relative bg-black py-24 md:py-32">
-      <div className="max-w-6xl mx-auto px-6 lg:px-10">
+    <section id="about" className="relative overflow-hidden bg-black py-24 md:py-32">
+      <FloatingMark className="-right-40 top-10" size={520} speed={0.08} />
+      <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-10">
         <Reveal className="text-center mb-24 md:mb-32">
           <p className="text-[clamp(1.4rem,4vw,2.6rem)] font-extralight leading-snug tracking-[0.5em] uppercase text-white">
             Nayeem

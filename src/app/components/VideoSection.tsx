@@ -1,6 +1,7 @@
 import { ArrowUpRight, Play } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Reveal } from './Reveal';
+import { FloatingMark } from './FloatingMark';
 import commercialThumbnail from 'figma:asset/e5e4bb54a78e3e3cebdd55a61213850807ebd4fa.png';
 import weddingThumb from '../../imports/weddingphoto1.JPG';
 import eventThumb from '../../imports/mt1.JPG';
@@ -15,8 +16,9 @@ const videos = [
 
 export function VideoSection() {
   return (
-    <section id="videos" className="py-24 md:py-32 bg-black">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10">
+    <section id="videos" className="relative overflow-hidden py-24 md:py-32 bg-black">
+      <FloatingMark className="-right-52 top-40" size={560} speed={0.07} />
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">
           <div>
             <Reveal><p className="nf-eyebrow mb-6">Selected films</p></Reveal>

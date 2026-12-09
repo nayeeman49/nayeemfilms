@@ -67,3 +67,7 @@ body {
   html { scroll-behavior: auto; }
   .nf-marquee { animation: none; }
 }
+
+@keyframes nf-spin { to { transform: rotate(360deg); } }
+.nf-spin { animation: nf-spin 8s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .nf-spin { animation: none; } }
