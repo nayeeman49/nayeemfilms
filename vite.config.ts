@@ -17,7 +17,8 @@ function figmaAssetResolver() {
 }
 
 export default defineConfig({
-  base: '/nayeemfilms/',
+  // Site is served from the custom domain root (nayeemfilms.co.uk), so assets live at /
+  base: '/',
   plugins: [
     figmaAssetResolver(),
     // The React and Tailwind plugins are both required for Make, even if
