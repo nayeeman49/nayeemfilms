@@ -1,62 +1,53 @@
 import { motion } from 'motion/react';
-import logoMark from '../../assets/logo-mark.svg';
 
 const ease = [0.76, 0, 0.24, 1] as const;
+const word = 'NayeemFilms';
 
-/** Full-screen opening animation: logo spins in, name reveals, then the curtain lifts. */
+/** Opening animation: the wordmark types itself out like a terminal, cursor blinks, then the curtain lifts. */
 export function Intro() {
-  const letters = 'NAYEEM FILMS'.split('');
   return (
     <motion.div
-      className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-black"
+      className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-[var(--nf-charcoal)] px-6"
       initial={{ y: 0 }}
       exit={{ y: '-100%' }}
       transition={{ duration: 0.9, ease }}
     >
-      <div className="relative flex h-32 w-32 items-center justify-center">
-        <motion.svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden>
-          <motion.circle
-            cx="50" cy="50" r="48" fill="none" stroke="var(--nf-accent)" strokeWidth="0.8"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 1.8, ease: 'easeInOut' }}
-          />
-        </motion.svg>
-        <motion.div
-          initial={{ scale: 0.4, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <img src={logoMark} alt="" className="h-16 w-16" />
-        </motion.div>
-      </div>
-
-      <div className="mt-10 flex overflow-hidden" aria-label="Nayeem Films">
-        {letters.map((l, i) => (
-          <motion.span
-            key={i}
-            initial={{ y: '110%' }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.7, delay: 0.7 + i * 0.045, ease: [0.22, 1, 0.36, 1] }}
-            className="inline-block text-lg md:text-2xl font-light tracking-[0.35em] text-white"
-          >
-            {l === ' ' ? ' ' : l}
-          </motion.span>
-        ))}
-      </div>
-
       <motion.p
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 0.6 }}
-        className="mt-4 text-[0.65rem] tracking-[0.4em] uppercase text-white/40"
+        transition={{ duration: 0.3 }}
+        className="mb-6 font-mono-nf text-xs text-[var(--nf-muted)]"
+      >
+        <span className="text-[var(--nf-accent)]">~$</span> ./play --reel
+      </motion.p>
+
+      <div className="nf-wordmark text-[clamp(2.4rem,9vw,5.5rem)]" aria-label="NayeemFilms" role="img">
+        {word.split('').map((c, i) => (
+          <motion.span
+            key={i}
+            className={i < 6 ? 'nf-w-a' : 'nf-w-b'}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.01, delay: 0.35 + i * 0.075 }}
+          >
+            {c}
+          </motion.span>
+        ))}
+        <span className="nf-w-b nf-cursor">_</span>
+      </div>
+
+      <motion.p
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1.35, duration: 0.5 }}
+        className="mt-6 font-mono-nf text-[0.7rem] tracking-[0.25em] uppercase text-[var(--nf-muted)]"
       >
         Videography &amp; Photography
       </motion.p>
 
-      <div className="absolute bottom-16 h-px w-40 overflow-hidden bg-white/10">
+      <div className="absolute bottom-16 h-px w-48 overflow-hidden bg-white/10">
         <motion.div
-          className="h-full bg-[var(--nf-accent)]"
+          className="h-full bg-gradient-to-r from-[var(--nf-accent)] to-[var(--nf-blue)]"
           initial={{ x: '-100%' }}
           animate={{ x: 0 }}
           transition={{ duration: 2.2, ease: 'easeInOut' }}

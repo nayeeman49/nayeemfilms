@@ -27,7 +27,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-black">
+    <div className="min-h-screen bg-[var(--nf-bg)]">
       <AnimatePresence>{!introDone && <Intro key="intro" />}</AnimatePresence>
       <CursorGlow />
       <Navigation start={introDone} />

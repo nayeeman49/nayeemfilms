@@ -1,8 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="480" height="480">
-  <g fill="none" stroke="#5CC8E8" stroke-width="5" stroke-linecap="square">
-    <path d="M6 32V6H32"/><path d="M88 6H114V32"/><path d="M114 88V114H88"/><path d="M32 114H6V88"/>
-  </g>
-  <rect x="27" y="29" width="14" height="62" fill="#FFFFFF"/>
-  <rect x="79" y="29" width="14" height="62" fill="#FFFFFF"/>
-  <polygon points="27,29 43,29 93,91 77,91" fill="#5CC8E8"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="480" height="480"><rect width="120" height="120" rx="24" fill="#1A1A1C"/><path fill="#F2EFE8" d="M15.719999999999997 90.0V30.14H30.069999999999997L45.568 76.47Q45.321999999999996 73.436 44.994 69.459Q44.666 65.482 44.461 61.504999999999995Q44.256 57.528 44.256 54.74V30.14H55.08V90.0H40.73L25.395999999999997 43.669999999999995Q25.641999999999996 46.294 25.887999999999998 49.902Q26.134 53.51 26.339 57.2Q26.543999999999997 60.89 26.543999999999997 63.76V90.0Z"/><path fill="#20E0A0" d="M64.92 103.53V92.05H104.28V103.53Z"/></svg>
