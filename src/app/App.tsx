@@ -5,6 +5,7 @@ import { Hero } from '@/app/components/Hero';
 import { Marquee } from '@/app/components/Marquee';
 import { About } from '@/app/components/About';
 import { Services } from '@/app/components/Services';
+import { Rates } from '@/app/components/Rates';
 import { VideoSection } from '@/app/components/VideoSection';
 import { PhotoGallery } from '@/app/components/PhotoGallery';
 import { Contact } from '@/app/components/Contact';
@@ -35,6 +36,7 @@ export default function App() {
       <Marquee />
       <About />
       <Services />
+      <Rates />
       <VideoSection />
       <PhotoGallery />
       <Contact />
