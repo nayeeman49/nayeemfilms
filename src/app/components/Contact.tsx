@@ -37,7 +37,7 @@ export function Contact() {
             {[
               { href: 'tel:+447498840388', icon: Phone, label: '+44 7498 840388' },
               { href: 'https://www.instagram.com/nayeemfilms/', icon: Instagram, label: 'Instagram', external: true },
-              { href: 'https://www.youtube.com/@TheAnnoor', icon: Youtube, label: 'YouTube', external: true },
+              { href: 'https://www.youtube.com/@NayeemFilms', icon: Youtube, label: 'YouTube', external: true },
             ].map(({ href, icon: Icon, label, external }) => (
               <a key={label} href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="nf-pill !px-7 !py-3 !text-sm">
                 <Icon size={17} />
