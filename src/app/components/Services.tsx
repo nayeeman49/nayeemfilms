@@ -32,7 +32,7 @@ export function Services() {
                   <span className="font-mono-nf text-xs text-[var(--nf-muted)]">{String(i + 1).padStart(2, '0')}</span>
                 </div>
                 <h3 className="font-display text-2xl mb-3 tracking-tight">{s.title}</h3>
-                <p className="text-sm font-light text-[var(--nf-muted)] leading-[1.8]">{s.text}</p>
+                <p className="text-sm font-light text-[var(--nf-muted)] leading-[1.6]">{s.text}</p>
               </div>
             </Reveal>
           ))}
