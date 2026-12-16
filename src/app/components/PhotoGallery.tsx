@@ -31,7 +31,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, Plus, X } from 'lucide-react';
 import { Reveal } from './Reveal';
-import { FloatingMark } from './FloatingMark';
+import { SectionHeader } from './SectionHeader';
 
 const photos: string[] = [p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, p18, p19, p20, p21, p22, p23, p24, p25, p26, p27, p28];
 
@@ -65,24 +65,14 @@ export function PhotoGallery() {
   }, [lightbox, next]);
 
   return (
-    <section id="photos" className="relative overflow-hidden py-24 md:py-32 bg-black">
-      <FloatingMark className="-left-56 top-20" size={520} speed={-0.07} />
+    <section id="photos" className="relative overflow-hidden py-24 md:py-32 bg-[var(--nf-surface)] border-y border-[var(--nf-line)]">
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
-          <div>
-            <Reveal><p className="nf-eyebrow mb-6">Photography</p></Reveal>
-            <Reveal delay={0.1}>
-              <h2 className="font-display text-4xl md:text-6xl text-white leading-none">
-                Photo <span className="text-[var(--nf-accent)]">gallery</span>
-              </h2>
-            </Reveal>
-          </div>
-          <Reveal delay={0.2}>
-            <p className="text-sm font-light text-white/60 max-w-sm">
-              Taken from working with international productions and travelling.
-            </p>
-          </Reveal>
-        </div>
+        <SectionHeader
+          index="04"
+          label="photos"
+          title={<>Photo <span className="nf-accent-text">gallery</span></>}
+          aside="Taken from working with international productions and travelling."
+        />
 
         {/* Expanding panels: click one to slide it open */}
         <Reveal>
@@ -97,7 +87,7 @@ export function PhotoGallery() {
                   onMouseEnter={() => window.matchMedia('(hover: hover)').matches && setActive(i)}
                   animate={{ flexGrow: isActive ? 6 : 1 }}
                   transition={{ duration: 0.7, ease }}
-                  className={`relative min-h-0 min-w-0 basis-0 overflow-hidden rounded-3xl ${
+                  className={`relative min-h-0 min-w-0 basis-0 overflow-hidden rounded-xl ${
                     isActive ? 'cursor-zoom-in' : 'cursor-pointer'
                   }`}
                 >
@@ -110,10 +100,10 @@ export function PhotoGallery() {
                   />
                   <div
                     className={`absolute inset-0 transition-opacity duration-500 ${
-                      isActive ? 'bg-gradient-to-t from-black/60 via-transparent to-transparent' : 'bg-black/55'
+                      isActive ? 'bg-gradient-to-t from-black/60 via-transparent to-transparent' : 'bg-[var(--nf-bg)]/60'
                     }`}
                   />
-                  <span className="absolute bottom-4 left-5 text-xs tracking-[0.25em] text-white/90">
+                  <span className="absolute bottom-4 left-5 font-mono-nf text-xs text-[var(--nf-accent)]">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   {isActive && (
@@ -121,7 +111,7 @@ export function PhotoGallery() {
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       transition={{ delay: 0.4 }}
-                      className="absolute bottom-4 right-5 text-xs tracking-wide text-white/80"
+                      className="absolute bottom-4 right-5 font-mono-nf text-[0.7rem] text-white/80"
                     >
                       Click to view full size
                     </motion.span>
@@ -136,7 +126,7 @@ export function PhotoGallery() {
           <button
             onClick={() => setShowAll((v) => !v)}
             aria-expanded={showAll}
-            className="group flex items-center gap-3 rounded-full nf-pill transition-colors"
+            className="group nf-pill"
           >
             <motion.span animate={{ rotate: showAll ? 45 : 0 }} className="flex">
               <Plus size={18} />
@@ -164,7 +154,7 @@ export function PhotoGallery() {
                     initial={{ opacity: 0, y: 40, scale: 0.97 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{ duration: 0.7, delay: Math.min(i, 12) * 0.05, ease }}
-                    className="group relative mb-3 md:mb-4 block w-full overflow-hidden rounded-xl border border-white/10 break-inside-avoid cursor-zoom-in"
+                    className="group relative mb-3 md:mb-4 block w-full overflow-hidden rounded-lg border border-[var(--nf-line)] break-inside-avoid cursor-zoom-in"
                   >
                     <img
                       src={src}
@@ -188,7 +178,7 @@ export function PhotoGallery() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 backdrop-blur-md"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-[var(--nf-bg)]/95 backdrop-blur-md"
             onClick={() => setLightbox(null)}
             role="dialog"
             aria-modal="true"
@@ -227,7 +217,7 @@ export function PhotoGallery() {
                 className="max-h-[88vh] max-w-[90vw] rounded-lg object-contain"
               />
             </AnimatePresence>
-            <p className="absolute bottom-6 text-xs tracking-[0.3em] text-white/50">
+            <p className="absolute bottom-6 font-mono-nf text-xs text-white/50">
               {lightbox + 1} / {photos.length}
             </p>
           </motion.div>

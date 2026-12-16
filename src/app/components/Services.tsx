@@ -1,6 +1,6 @@
 import { Camera, Film, Award } from 'lucide-react';
 import { Reveal } from './Reveal';
-import { FloatingMark } from './FloatingMark';
+import { SectionHeader } from './SectionHeader';
 
 const services = [
   { icon: Film, title: 'Videography', text: 'Cinematic wedding films, event highlights, commercial production, documentaries and vlogs.' },
@@ -10,22 +10,26 @@ const services = [
 
 export function Services() {
   return (
-    <section id="services" className="relative overflow-hidden bg-black py-24 md:py-32">
-      <FloatingMark className="-left-48 -top-10" size={480} speed={-0.1} drift={-200} />
+    <section id="services" className="relative overflow-hidden bg-[var(--nf-surface)] py-24 md:py-32 border-y border-[var(--nf-line)]">
       <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-10">
-        <Reveal className="text-center mb-16">
-          <p className="nf-eyebrow mb-4">What I do</p>
-          <h2 className="font-display text-4xl md:text-6xl text-white">Services</h2>
-        </Reveal>
-        <div className="grid md:grid-cols-3 gap-6">
+        <SectionHeader
+          index="02"
+          label="services"
+          title={<>What I <span className="nf-accent-text">do</span></>}
+          aside="Film and photo for people and brands, from the first idea to the final grade."
+        />
+        <div className="grid md:grid-cols-3 gap-5">
           {services.map((s, i) => (
             <Reveal key={s.title} delay={i * 0.12}>
-              <div className="nf-card group h-full p-10 text-center">
-                <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-full border border-[var(--nf-accent)]/50 text-[var(--nf-accent)] transition-transform duration-700 group-hover:rotate-[360deg] group-hover:scale-110">
-                  <s.icon size={22} strokeWidth={1.5} />
+              <div className="nf-card group h-full p-8 md:p-9">
+                <div className="flex items-center justify-between mb-10">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[var(--nf-accent)]/10 text-[var(--nf-accent)] transition-colors duration-500 group-hover:bg-[var(--nf-accent)] group-hover:text-[var(--nf-charcoal)]">
+                    <s.icon size={22} strokeWidth={1.6} />
+                  </div>
+                  <span className="font-mono-nf text-xs text-[var(--nf-muted)]">{String(i + 1).padStart(2, '0')}</span>
                 </div>
                 <h3 className="font-display text-2xl mb-3 tracking-tight">{s.title}</h3>
-                <p className="text-sm font-light text-white/60 leading-[1.8]">{s.text}</p>
+                <p className="text-sm font-light text-[var(--nf-muted)] leading-[1.8]">{s.text}</p>
               </div>
             </Reveal>
           ))}

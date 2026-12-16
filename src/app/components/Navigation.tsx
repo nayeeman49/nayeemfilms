@@ -1,7 +1,7 @@
 import { Menu, X } from 'lucide-react';
-import logoMark from '../../assets/logo-mark.svg';
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
+import { Wordmark } from './Logo';
 
 const navItems = [
   { id: 'home', label: 'Home' },
@@ -47,30 +47,35 @@ export function Navigation({ start = true }: { start?: boolean }) {
       animate={start ? { y: 0, opacity: 1 } : { y: -80, opacity: 0 }}
       transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
-        scrolled || isOpen ? 'bg-black/80 backdrop-blur-xl border-b border-white/10' : 'bg-transparent border-b border-transparent'
+        scrolled || isOpen ? 'bg-[var(--nf-bg)]/85 backdrop-blur-xl border-b border-[var(--nf-line)]' : 'bg-transparent border-b border-transparent'
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-10 h-[4.5rem] flex items-center justify-between">
-        <button onClick={() => go('home')} className="flex items-center gap-2 text-white" aria-label="NayeemFilms home">
-          <img src={logoMark} alt="" className="h-9 w-9 transition-transform duration-500 hover:scale-110" />
-          <span className="hidden sm:block font-semibold tracking-[0.28em] uppercase text-xs">Nayeem Films</span>
+        <button onClick={() => go('home')} className="text-[1.35rem]" aria-label="NayeemFilms home">
+          <Wordmark label={false} />
         </button>
 
-        <div className="hidden md:flex items-center gap-10">
-          {navItems.map((item) => (
+        <div className="hidden md:flex items-center gap-1">
+          {navItems.slice(1, -1).map((item) => (
             <button
               key={item.id}
               onClick={() => go(item.id)}
-              className={`text-[0.8rem] font-medium tracking-[0.12em] uppercase transition-colors hover:text-white ${
-                current === item.id ? 'text-[var(--nf-accent)]' : 'text-white/70'
+              className={`relative px-4 py-2 font-mono-nf text-[0.8rem] transition-colors hover:text-[var(--nf-text)] ${
+                current === item.id ? 'text-[var(--nf-accent)]' : 'text-[var(--nf-text)]/65'
               }`}
             >
-              {item.label}
+              {current === item.id && (
+                <motion.span layoutId="nav-dot" className="absolute left-1.5 top-1/2 -mt-[3px] h-1.5 w-1.5 rounded-full bg-[var(--nf-accent)]" />
+              )}
+              {item.label.toLowerCase()}
             </button>
           ))}
+          <button onClick={() => go('contact')} className="nf-btn ml-4 !py-2.5 !px-4 !text-[0.75rem]">
+            Let&apos;s talk
+          </button>
         </div>
 
-        <button onClick={() => setIsOpen(!isOpen)} className="md:hidden text-white" aria-label="Toggle menu">
+        <button onClick={() => setIsOpen(!isOpen)} className="md:hidden text-[var(--nf-text)]" aria-label="Toggle menu">
           {isOpen ? <X size={26} /> : <Menu size={26} />}
         </button>
       </div>
@@ -79,12 +84,13 @@ export function Navigation({ start = true }: { start?: boolean }) {
         {isOpen && (
           <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="md:hidden overflow-hidden">
             <div className="px-6 pb-6 pt-2 flex flex-col">
-              {navItems.map((item) => (
+              {navItems.map((item, i) => (
                 <button
                   key={item.id}
                   onClick={() => go(item.id)}
-                  className={`font-display text-3xl py-3 text-left border-b border-white/10 ${current === item.id ? 'text-[var(--nf-accent)]' : 'text-white'}`}
+                  className={`flex items-baseline gap-4 font-display text-3xl py-3 text-left border-b border-[var(--nf-line)] ${current === item.id ? 'text-[var(--nf-accent)]' : 'text-[var(--nf-text)]'}`}
                 >
+                  <span className="font-mono-nf text-xs text-[var(--nf-muted)]">{String(i).padStart(2, '0')}</span>
                   {item.label}
                 </button>
               ))}
@@ -92,7 +98,7 @@ export function Navigation({ start = true }: { start?: boolean }) {
           </motion.div>
         )}
       </AnimatePresence>
-      <motion.div style={{ scaleX: progress }} className="absolute bottom-0 left-0 right-0 h-px origin-left bg-[var(--nf-accent)]" />
+      <motion.div style={{ scaleX: progress }} className="absolute bottom-0 left-0 right-0 h-px origin-left bg-gradient-to-r from-[var(--nf-accent)] to-[var(--nf-blue)]" />
     </motion.nav>
   );
 }
