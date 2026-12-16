@@ -24,10 +24,10 @@ export function Contact() {
 
         <Reveal delay={0.3}>
           <a
-            href="mailto:nayeemannoor@gmail.com"
+            href="mailto:contact.nayeemfilms@gmail.com"
             className="group mt-12 inline-flex items-center gap-3 border-b border-white/30 pb-2 text-xl md:text-3xl font-light tracking-tight text-white hover:border-[var(--nf-accent)] transition-colors break-all"
           >
-            nayeemannoor@gmail.com
+            contact.nayeemfilms@gmail.com
             <ArrowUpRight className="shrink-0 text-[var(--nf-accent)] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" size={28} />
           </a>
         </Reveal>
