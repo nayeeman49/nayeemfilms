@@ -1,6 +1,7 @@
 import { Camera, Film, Scissors, Smartphone, Share2, Megaphone } from 'lucide-react';
 import { Reveal } from './Reveal';
 import { SectionHeader } from './SectionHeader';
+import { TypeText } from './TypeText';
 
 const services = [
   { icon: Film, title: 'Videography', text: 'Weddings, events, promo films, documentaries and vlogs, shot cinematic on full-frame cameras.' },
@@ -32,7 +33,7 @@ export function Services() {
                   <span className="font-mono-nf text-xs text-[var(--nf-muted)]">{String(i + 1).padStart(2, '0')}</span>
                 </div>
                 <h3 className="font-display text-2xl mb-3 tracking-tight">{s.title}</h3>
-                <p className="text-sm font-light text-[var(--nf-muted)] leading-[1.6]">{s.text}</p>
+                <TypeText delay={0.25 + (i % 3) * 0.12} duration={1} className="text-sm font-light text-[var(--nf-muted)] leading-[1.6]" text={s.text} />
               </div>
             </Reveal>
           ))}

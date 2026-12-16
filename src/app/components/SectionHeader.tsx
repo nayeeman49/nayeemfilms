@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Reveal } from './Reveal';
+import { TypeText } from './TypeText';
 
 type Props = { index: string; label: string; title: ReactNode; aside?: ReactNode; center?: boolean };
 
@@ -20,9 +21,13 @@ export function SectionHeader({ index, label, title, aside, center }: Props) {
         </Reveal>
       </div>
       {aside && (
-        <Reveal delay={0.2}>
-          <p className="text-sm font-light text-[var(--nf-muted)] max-w-sm leading-relaxed">{aside}</p>
-        </Reveal>
+        typeof aside === 'string' ? (
+          <TypeText delay={0.3} className="text-sm font-light text-[var(--nf-muted)] max-w-sm leading-relaxed" text={aside} />
+        ) : (
+          <Reveal delay={0.2}>
+            <p className="text-sm font-light text-[var(--nf-muted)] max-w-sm leading-relaxed">{aside}</p>
+          </Reveal>
+        )
       )}
     </div>
   );

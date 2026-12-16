@@ -111,6 +111,13 @@ body {
 @keyframes nf-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
 .nf-rec { animation: nf-pulse 1.6s ease-in-out infinite; }
 
+/* Typewriter caret: zero width so it never pushes the text around. */
+.nf-type-caret { position: relative; display: inline-block; width: 0; height: 1em; vertical-align: -0.12em; }
+.nf-type-caret::after {
+  content: ''; position: absolute; left: 1px; top: 0; bottom: 0; width: 2px;
+  background: var(--nf-accent); box-shadow: 0 0 8px rgba(32,224,160,.6);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .nf-marquee, .nf-cursor, .nf-rec { animation: none; }
