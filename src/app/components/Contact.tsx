@@ -1,6 +1,7 @@
 import { ArrowUpRight, Instagram, Youtube, Phone } from 'lucide-react';
 import { Reveal } from './Reveal';
 import { SectionHeader } from './SectionHeader';
+import { TypeText } from './TypeText';
 import { Wordmark } from './Logo';
 
 const links = [
@@ -21,12 +22,11 @@ export function Contact() {
           label="contact"
           title={<>Let&apos;s create <span className="nf-gradient-text">together</span></>}
         />
-        <Reveal delay={0.2}>
-          <p className="-mt-6 text-base font-light leading-relaxed text-[var(--nf-muted)] max-w-xl mx-auto">
-            Have a project in mind? Let&apos;s discuss how we can bring your vision to life through
-            compelling videography and photography.
-          </p>
-        </Reveal>
+        <TypeText
+          delay={0.3}
+          className="-mt-6 text-base font-light leading-relaxed text-[var(--nf-muted)] max-w-xl mx-auto"
+          text="Have a project in mind? Let's discuss how we can bring your vision to life through compelling videography and photography."
+        />
 
         <Reveal delay={0.3}>
           <a

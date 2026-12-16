@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { Reveal } from './Reveal';
 import { SectionHeader } from './SectionHeader';
+import { TypeText } from './TypeText';
 import portrait from '../../imports/590405332_18547739671028874_7435867602656436346_n.jpg';
 
 export function About() {
@@ -11,14 +12,11 @@ export function About() {
         <div className="grid md:grid-cols-[1.1fr_0.9fr] gap-16 md:gap-20 items-center">
           <div>
             <SectionHeader index="01" label="about" title={<>Meet <span className="nf-accent-text">Nayeem</span></>} />
-            <Reveal delay={0.1}>
-              <p className="-mt-4 text-base md:text-lg font-light leading-[1.6] text-[var(--nf-muted)] max-w-lg">
-                Nayeem is a videographer and photographer making cinematic visual
-                narratives that capture the essence of every moment. With years of experience
-                across weddings, events, commercial work and travel, the goal is simple: footage and
-                photos that look great, but also connect, engage and get shared.
-              </p>
-            </Reveal>
+            <TypeText
+              delay={0.2}
+              className="-mt-4 text-base md:text-lg font-light leading-[1.6] text-[var(--nf-muted)] max-w-lg"
+              text="Nayeem is a videographer and photographer making cinematic visual narratives that capture the essence of every moment. With years of experience across weddings, events, commercial work and travel, the goal is simple: footage and photos that look great, but also connect, engage and get shared."
+            />
             <Reveal delay={0.2}>
               <button className="nf-btn mt-10" onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}>
                 Work with me <span aria-hidden>→</span>
