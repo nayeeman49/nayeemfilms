@@ -12,7 +12,7 @@ export function About() {
           <div>
             <SectionHeader index="01" label="about" title={<>Meet <span className="nf-accent-text">Nayeem</span></>} />
             <Reveal delay={0.1}>
-              <p className="-mt-4 text-base md:text-lg font-light leading-[1.85] text-[var(--nf-muted)] max-w-lg">
+              <p className="-mt-4 text-base md:text-lg font-light leading-[1.6] text-[var(--nf-muted)] max-w-lg">
                 Nayeem is a videographer and photographer making cinematic visual
                 narratives that capture the essence of every moment. With years of experience
                 across weddings, events, commercial work and travel, the goal is simple: footage and

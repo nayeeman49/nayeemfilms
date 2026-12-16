@@ -15,6 +15,7 @@
   --nf-blue: #4d9fff;        /* supporting blue */
   --nf-blue-rgb: 77, 159, 255;
   --nf-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --nf-sans: 'Space Grotesk', system-ui, sans-serif; /* headings + body (logo stays mono) */
 }
 
 html { scroll-behavior: smooth; }
@@ -22,14 +23,14 @@ html { scroll-behavior: smooth; }
 body {
   background: var(--nf-bg);
   color: var(--nf-text);
-  font-family: 'Manrope', system-ui, sans-serif;
+  font-family: var(--nf-sans);
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection { background: var(--nf-accent); color: var(--nf-charcoal); }
 
 .font-mono-nf { font-family: var(--nf-mono); }
-.font-display { font-family: 'Manrope', system-ui, sans-serif; font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; }
+.font-display { font-family: var(--nf-sans); font-weight: 700; letter-spacing: -0.03em; line-height: 1.02; }
 
 /* Logo wordmark */
 .nf-wordmark { font-family: var(--nf-mono); font-weight: 800; letter-spacing: -0.02em; line-height: 1; white-space: nowrap; }
