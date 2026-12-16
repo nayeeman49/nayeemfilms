@@ -44,7 +44,11 @@ export function Hero({ start = true }: { start?: boolean }) {
           </div>
         </motion.div>
 
-        <h1 className="font-display text-[clamp(3rem,9vw,7.5rem)] leading-[1.05] text-white" aria-label="Nayeem Films">
+        <h1
+          className="font-display text-[clamp(3rem,9vw,7.5rem)] leading-[1.05] text-white"
+          style={{ fontWeight: 300, letterSpacing: '-0.02em' }}
+          aria-label="Nayeem Films"
+        >
           {'Nayeem Films'.split('').map((c, i) => (
             <span key={i} className="inline-block overflow-hidden align-bottom pb-[0.1em]">
               <motion.span
