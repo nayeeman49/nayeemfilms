@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { Aperture } from 'lucide-react';
+import logoMark from '../../assets/logo-mark.svg';
 import { motion, useScroll, useTransform } from 'motion/react';
 import heroImage from '../../imports/P1001001.JPG';
 
@@ -34,15 +34,13 @@ export function Hero({ start = true }: { start?: boolean }) {
           transition={{ duration: 1.1, delay: 0.3, ease }}
           className="mb-10 text-[var(--nf-accent)]"
         >
-          <div className="relative flex h-24 w-24 items-center justify-center">
+          <div className="relative flex h-28 w-28 items-center justify-center">
             <motion.span
               className="absolute inset-0 rounded-full border border-dashed border-[var(--nf-accent)]/40"
               animate={{ rotate: 360 }}
               transition={{ duration: 18, repeat: Infinity, ease: 'linear' }}
             />
-            <motion.span animate={{ rotate: -360 }} transition={{ duration: 24, repeat: Infinity, ease: 'linear' }} className="flex">
-              <Aperture size={52} strokeWidth={1.1} />
-            </motion.span>
+            <img src={logoMark} alt="Nayeem Films logo" className="h-14 w-14" />
           </div>
         </motion.div>
 

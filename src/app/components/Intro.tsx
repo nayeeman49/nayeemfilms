@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { Aperture } from 'lucide-react';
+import logoMark from '../../assets/logo-mark.svg';
 
 const ease = [0.76, 0, 0.24, 1] as const;
 
@@ -23,12 +23,11 @@ export function Intro() {
           />
         </motion.svg>
         <motion.div
-          initial={{ rotate: -270, scale: 0.3, opacity: 0 }}
-          animate={{ rotate: 0, scale: 1, opacity: 1 }}
-          transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
-          className="text-[var(--nf-accent)]"
+          initial={{ scale: 0.4, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
         >
-          <Aperture size={64} strokeWidth={1.2} />
+          <img src={logoMark} alt="" className="h-16 w-16" />
         </motion.div>
       </div>
 

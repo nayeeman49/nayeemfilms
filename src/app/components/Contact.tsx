@@ -1,5 +1,6 @@
 import { ArrowUpRight, Instagram, Youtube, Phone } from 'lucide-react';
 import { Reveal } from './Reveal';
+import logoFull from '../../assets/logo-full.svg';
 import { FloatingMark } from './FloatingMark';
 
 export function Contact() {
@@ -46,7 +47,8 @@ export function Contact() {
           </div>
         </Reveal>
 
-        <div className="mt-24 border-t border-white/10 pt-8 flex flex-col sm:flex-row justify-between gap-2 text-sm text-white/50">
+        <img src={logoFull} alt="Nayeem Films" className="mx-auto mt-24 w-40 opacity-90" />
+        <div className="mt-12 border-t border-white/10 pt-8 flex flex-col sm:flex-row justify-between gap-2 text-sm text-white/50">
           <p>© 2026 NayeemFilms. All rights reserved.</p>
           <p>Videography &amp; Photography</p>
         </div>
