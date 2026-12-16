@@ -68,7 +68,7 @@ export function PhotoGallery() {
     <section id="photos" className="relative overflow-hidden py-24 md:py-32 bg-[var(--nf-surface)] border-y border-[var(--nf-line)]">
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
         <SectionHeader
-          index="04"
+          index="05"
           label="photos"
           title={<>Photo <span className="nf-accent-text">gallery</span></>}
           aside="Taken from working with international productions and travelling."

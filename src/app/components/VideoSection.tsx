@@ -19,7 +19,7 @@ export function VideoSection() {
     <section id="videos" className="relative overflow-hidden py-24 md:py-32 bg-[var(--nf-bg)]">
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
         <SectionHeader
-          index="03"
+          index="04"
           label="films"
           title={<>Video <span className="nf-accent-text">portfolio</span></>}
           aside="A collection of cinematic stories and visual narratives."

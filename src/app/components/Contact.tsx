@@ -18,7 +18,7 @@ export function Contact() {
       <div className="relative z-10 max-w-4xl mx-auto px-6 lg:px-10 text-center">
         <SectionHeader
           center
-          index="05"
+          index="06"
           label="contact"
           title={<>Let&apos;s create <span className="nf-gradient-text">together</span></>}
         />
