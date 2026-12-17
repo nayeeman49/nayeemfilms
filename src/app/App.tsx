@@ -11,6 +11,7 @@ import { PhotoGallery } from '@/app/components/PhotoGallery';
 import { Contact } from '@/app/components/Contact';
 import { Intro } from '@/app/components/Intro';
 import { CursorGlow } from '@/app/components/CursorGlow';
+import { SoundEffects } from '@/app/components/SoundEffects';
 
 const INTRO_MS = 2600;
 
@@ -31,6 +32,8 @@ export default function App() {
     <div className="min-h-screen bg-[var(--nf-bg)]">
       <AnimatePresence>{!introDone && <Intro key="intro" />}</AnimatePresence>
       <CursorGlow />
+      {/* Timings match the typing animation in Intro.tsx */}
+      <SoundEffects letters={11} firstDelay={0.35} step={0.075} />
       <Navigation start={introDone} />
       <Hero start={introDone} />
       <Marquee />
